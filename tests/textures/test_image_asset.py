@@ -127,3 +127,42 @@ def test_path_survives_glsl_reload(ctx, folder):
         "value"
     ] == str(folder)
     program.release()
+
+
+@pytest.fixture(scope="module")
+def qapp():
+    import os
+
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    from PyQt5.QtWidgets import QApplication
+
+    yield QApplication.instance() or QApplication([])
+
+
+def test_browser_lists_folder_and_preselects_current(qapp, folder):
+    from program.textures.image_asset.asset_browser import AssetBrowser
+
+    browser = AssetBrowser(folder, current_index=1, list_images=list_images)
+    names = [browser.grid.item(i).text() for i in range(browser.grid.count())]
+    assert names == ["a_opaque.png", "b_half.png"]
+    assert browser.grid.currentRow() == 1
+    browser.done(0)
+
+
+def test_browser_accept_returns_folder_and_index(qapp, folder):
+    from program.textures.image_asset.asset_browser import AssetBrowser
+
+    browser = AssetBrowser(folder, list_images=list_images)
+    browser.grid.setCurrentRow(1)
+    browser.accept()
+    assert browser.selected_path == folder
+    assert browser.selected_index == 1
+
+
+def test_browser_empty_folder_cannot_accept(qapp, tmp_path):
+    from program.textures.image_asset.asset_browser import AssetBrowser
+
+    browser = AssetBrowser(tmp_path, list_images=list_images)
+    browser.accept()
+    assert browser.selected_path is None
+    browser.done(0)

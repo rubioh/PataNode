@@ -284,38 +284,28 @@ class ImageAssetNode(ShaderNode, Texture):
 
     def onDoubleClicked(self, event):
         # Imported here: the module must stay importable without a GUI for tests.
-        from PyQt5.QtWidgets import QFileDialog, QMessageBox
+        from program.textures.image_asset.asset_browser import AssetBrowser
 
         current = resolve_path(self.program.path)
-        start_dir = str(current if current.is_dir() else current.parent)
-        if not Path(start_dir).is_dir():
-            start_dir = str(REPO_ROOT / DEFAULT_PATH)
+        folder = current if current.is_dir() else current.parent
+        if not folder.is_dir():
+            folder = REPO_ROOT / DEFAULT_PATH
 
-        box = QMessageBox()
-        box.setWindowTitle("Image Asset")
-        box.setText("Display a single image, or a folder of images?")
-        image_button = box.addButton("Image...", QMessageBox.AcceptRole)
-        folder_button = box.addButton("Folder...", QMessageBox.AcceptRole)
-        box.addButton(QMessageBox.Cancel)
-        box.exec()
-
-        clicked = box.clickedButton()
-        if clicked is image_button:
-            filters = " ".join("*" + ext for ext in IMAGE_EXTENSIONS)
-            chosen, _ = QFileDialog.getOpenFileName(
-                None, "Choose an image", start_dir, f"Images ({filters})"
-            )
-        elif clicked is folder_button:
-            chosen = QFileDialog.getExistingDirectory(
-                None, "Choose a folder of images", start_dir
-            )
+        # Opened on a single file, start the grid on that file.
+        if current.is_file():
+            names = [p.name for p in list_images(folder)]
+            index = names.index(current.name) if current.name in names else 0
         else:
+            index = self.program.currentIndex() or 0
+
+        browser = AssetBrowser(folder, index, list_images=list_images)
+        if not browser.exec():
             return
 
-        if not chosen:
-            return
-
-        self.program.setPath(portable_path(chosen))
+        self.program.setPath(portable_path(browser.selected_path))
+        self.program.setCpuAdaptableParameters(
+            "program", "index", float(browser.selected_index)
+        )
         self.markDirty()
         self.eval()
         self.refreshStatusTooltip()
