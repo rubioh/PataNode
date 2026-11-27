@@ -122,3 +122,23 @@ def test_glow_is_white_and_only_while_leaving(setup, mode, t):
     assert render(setup, index, 0.0)[..., 2].max() < 0.01
     assert render(setup, index, 0.5)[..., 3].max() < 0.01
     setup[0].edge, setup[0].ease = 0.0, 1.0
+
+
+@pytest.mark.parametrize("t", [0.05, 0.1, 0.2, 0.9])
+def test_no_bleed_from_the_opposite_edge(ctx, t):
+    # Red on the left half only, in a repeating texture like every FBO. A
+    # fetch near the right edge must not wrap around and pick up the red.
+    w, h = 192, 108
+    pixels = np.zeros((h, w, 4), "f4")
+    pixels[:, : w // 2] = (1, 0, 0, 1)
+    source = ctx.texture((w, h), 4, pixels.tobytes(), dtype="f4")
+    assert source.repeat_x
+
+    program = Switch(ctx=ctx, win_size=(w, h))
+    target = ctx.texture((w, h), 4, dtype="f4")
+    program.connectFbos([ctx.framebuffer(color_attachments=[target])])
+    program.mode, program.ease, program.t = 0.0, 0.0, t
+    out = np.frombuffer(program.render([source, source]).read(), "f4")
+    out = out.reshape(h, w, 4)
+    assert out[:, w // 2 + 2 :, 0].max() < 1e-3
+    program.release()

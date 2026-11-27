@@ -103,7 +103,11 @@ vec4 sampleInside(sampler2D tex, vec2 q)
     if (any(lessThan(q, vec2(0.0))) || any(greaterThan(q, vec2(1.0)))) {
         return vec4(0.0);
     }
-    return texture(tex, q);
+    // Inputs are FBO textures, which repeat: a linear fetch within half a
+    // texel of an edge would blend in the opposite edge and draw a ghost
+    // line along the logo's border. Stay half a texel inside.
+    vec2 half_texel = 0.5 / vec2(textureSize(tex, 0));
+    return texture(tex, clamp(q, half_texel, 1.0 - half_texel));
 }
 
 // Leaving input `tex` at progress p, mirrored by s (+1 leaving, -1 arriving).
