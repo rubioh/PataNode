@@ -13,6 +13,7 @@ from program.utils.selector import selector
 from program.utils.sobel import sobel
 from program.utils.structure_space_tensor import sst
 from program.utils.symetry import symetry
+from program.utils.transform import transform
 from program.utils.upscale_nearest import upscale_nearest
 
 __all__ = [
@@ -30,6 +31,7 @@ __all__ = [
     "sobel",
     "sst",
     "symetry",
+    "transform",
     "upscale_nearest",
     "selector",
 ]
