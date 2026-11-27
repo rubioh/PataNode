@@ -40,24 +40,56 @@ def portable_path(path):
         return str(path)
 
 
-def list_images(path):
-    """The images a path designates: itself if it is a file, else the folder's
-    images sorted by name. Missing or empty yields []."""
+def _images_in(folder):
+    return sorted(
+        (
+            p
+            for p in folder.iterdir()
+            if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS
+        ),
+        key=lambda p: p.name.lower(),
+    )
+
+
+def list_groups(path):
+    """A folder's images grouped by partner: [(name, [paths])].
+
+    Each subfolder holding images is one group, named after it. Images lying
+    directly in the folder form one more group, named after the folder. Only
+    one level deep: a group is a partner, not a tree. A single file is a group
+    of its own. Empty groups are left out; order is by name.
+    """
     path = resolve_path(path)
 
     if path.is_file():
-        return [path] if path.suffix.lower() in IMAGE_EXTENSIONS else []
+        return [(path.stem, [path])] if path.suffix.lower() in IMAGE_EXTENSIONS else []
 
-    if path.is_dir():
-        return sorted(
-            (p for p in path.iterdir() if p.suffix.lower() in IMAGE_EXTENSIONS),
-            key=lambda p: p.name.lower(),
-        )
+    if not path.is_dir():
+        return []
 
-    return []
+    groups = []
+    loose = _images_in(path)
+    if loose:
+        groups.append((path.name, loose))
+
+    subfolders = sorted(
+        (p for p in path.iterdir() if p.is_dir()), key=lambda p: p.name.lower()
+    )
+    for folder in subfolders:
+        images = _images_in(folder)
+        if images:
+            groups.append((folder.name, images))
+
+    return groups
 
 
-def load_image_rgba(path, max_side=MAX_TEXTURE_SIDE):
+def list_images(path):
+    """Every image a path designates, flattened from list_groups: the file
+    itself, or the folder's images followed by its subfolders' images."""
+    return [image for _, images in list_groups(path) for image in images]
+
+
+def _decode_image_rgba(path, max_side=MAX_TEXTURE_SIDE):
     """Decode an image to a (h, w, 4) uint8 array, premultiplied alpha, rows
     bottom-up as OpenGL expects. Raises ValueError if it cannot be decoded."""
     image = QImage(str(path))
@@ -82,6 +114,30 @@ def load_image_rgba(path, max_side=MAX_TEXTURE_SIDE):
 
     # Copy: the array would otherwise point into the QImage's buffer.
     return np.ascontiguousarray(pixels[::-1])
+
+
+# Decoded images, keyed by path, size limit and modification time: a Logo
+# Cycle swaps the image of its slots every few seconds, and decoding a 6423 px
+# PNG takes a visible fraction of a second. A changed file is a new key.
+_DECODED = {}
+
+
+def load_image_rgba(path, max_side=MAX_TEXTURE_SIDE):
+    """Decode an image to a (h, w, 4) uint8 array, premultiplied alpha, rows
+    bottom-up as OpenGL expects. Cached; raises ValueError if it cannot be
+    decoded. Callers must not modify the returned array."""
+    path = Path(path)
+    try:
+        key = (str(path.resolve()), max_side, path.stat().st_mtime_ns)
+    except OSError:
+        raise ValueError(f"cannot read image {path}")
+
+    pixels = _DECODED.get(key)
+    if pixels is None:
+        pixels = _decode_image_rgba(path, max_side)
+        pixels.flags.writeable = False
+        _DECODED[key] = pixels
+    return pixels
 
 
 @register_program(OP_CODE_IMAGE_ASSET)
