@@ -68,5 +68,6 @@ import program.particles
 import program.physarum
 import program.scene
 import program.textures
+import program.transitions
 import program.utils
 import program.zozo
