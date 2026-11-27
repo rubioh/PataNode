@@ -1,0 +1,1392 @@
+{
+    "id": 125624913323728,
+    "scene_width": 64000,
+    "scene_height": 64000,
+    "nodes": [
+        {
+            "id": 125624913876624,
+            "title": "Screen",
+            "pos_x": 302.0,
+            "pos_y": -93.0,
+            "inputs": [
+                {
+                    "id": 125624913919184,
+                    "index": 0,
+                    "multi_edges": false,
+                    "position": 2,
+                    "socket_type": 1
+                }
+            ],
+            "outputs": [],
+            "content": {},
+            "op_code": 0,
+            "cpu_adaptable_parameters": {
+                "program": {}
+            },
+            "gpu_adaptable_parameters": {
+                "program": {
+                    "tex": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit"
+                        }
+                    },
+                    "flip_y": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit"
+                        }
+                    }
+                }
+            },
+            "uniforms_binding": {
+                "": {
+                    "tex": {
+                        "type": null,
+                        "param_name": null
+                    },
+                    "iResolution": {
+                        "type": null,
+                        "param_name": null
+                    },
+                    "flip_y": {
+                        "type": null,
+                        "param_name": null
+                    }
+                }
+            },
+            "win_size": [
+                1920,
+                1080
+            ]
+        },
+        {
+            "id": 125624913933776,
+            "title": "Logo Cycle",
+            "pos_x": -583.0,
+            "pos_y": -369.0,
+            "inputs": [],
+            "outputs": [
+                {
+                    "id": 125624913908368,
+                    "index": 0,
+                    "multi_edges": true,
+                    "position": 5,
+                    "socket_type": 3
+                }
+            ],
+            "content": {},
+            "op_code": 897,
+            "cpu_adaptable_parameters": {
+                "program": {
+                    "path": {
+                        "eval_function": {
+                            "name": "path",
+                            "value": "assets/arkose_partner",
+                            "type": "str",
+                            "widget": "TextEdit"
+                        }
+                    },
+                    "hold": {
+                        "eval_function": {
+                            "name": "hold",
+                            "value": 0.0,
+                            "type": "float",
+                            "widget": "TextEdit"
+                        }
+                    },
+                    "duration": {
+                        "eval_function": {
+                            "name": "duration",
+                            "value": 4.0,
+                            "type": "float",
+                            "widget": "TextEdit"
+                        }
+                    },
+                    "shuffle": {
+                        "eval_function": {
+                            "name": "shuffle",
+                            "value": 1.0,
+                            "type": "float",
+                            "widget": "TextEdit"
+                        }
+                    },
+                    "random_variant": {
+                        "eval_function": {
+                            "name": "random_variant",
+                            "value": 0.0,
+                            "type": "float",
+                            "widget": "TextEdit"
+                        }
+                    },
+                    "random_effects": {
+                        "eval_function": {
+                            "name": "random_effects",
+                            "value": 1.0,
+                            "type": "float",
+                            "widget": "TextEdit"
+                        }
+                    },
+                    "effects": {
+                        "eval_function": {
+                            "name": "effects",
+                            "value": "all",
+                            "type": "str",
+                            "widget": "TextEdit"
+                        }
+                    }
+                }
+            },
+            "gpu_adaptable_parameters": {
+                "program": {
+                    "mode": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Effect A leaves with: 0 shrink, 1 zoom, 2 fly, 3 slide, 4 spin, 5 flip, 6 pixelate, 7 iris, 8 slices, 9 blur, 10 chromatic, 11 glitch, 12 dissolve, 13 scanline, 14 blinds, 15 wipe, 16 bounce, 17 mosaic, 18 shatter",
+                                "default": 0.0,
+                                "minimum": 0.0,
+                                "maximum": 18
+                            }
+                        }
+                    },
+                    "mode_b": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Effect B arrives with, same numbers; -1 follows mode",
+                                "default": -1.0,
+                                "minimum": -1.0,
+                                "maximum": 18
+                            }
+                        }
+                    },
+                    "gap": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Blank pause around the swap, as a share of t",
+                                "default": 0.0,
+                                "minimum": 0.0,
+                                "maximum": 0.5
+                            }
+                        }
+                    },
+                    "ease": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "0 linear, 1 smooth start and end",
+                                "default": 1.0,
+                                "minimum": 0.0,
+                                "maximum": 1.0
+                            }
+                        }
+                    },
+                    "fade": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Extra fade-out on top of the effect",
+                                "default": 0.0,
+                                "minimum": 0.0,
+                                "maximum": 1.0
+                            }
+                        }
+                    },
+                    "direction": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Slide, chromatic and wipe angle, degrees",
+                                "default": 0.0,
+                                "minimum": 0.0,
+                                "maximum": 360.0
+                            }
+                        }
+                    },
+                    "turns": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Spin: turns while leaving",
+                                "default": 1.0,
+                                "minimum": -3.0,
+                                "maximum": 3.0
+                            }
+                        }
+                    },
+                    "slices": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Strips for slices and blinds, tile rows for mosaic",
+                                "default": 12.0,
+                                "minimum": 2.0,
+                                "maximum": 60.0
+                            }
+                        }
+                    },
+                    "seed": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Slices: reshuffles strip speeds",
+                                "default": 0.0,
+                                "minimum": 0.0,
+                                "maximum": 100.0
+                            }
+                        }
+                    },
+                    "edge": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Dissolve and scanline: glow strength",
+                                "default": 1.0,
+                                "minimum": 0.0,
+                                "maximum": 2.0
+                            }
+                        }
+                    }
+                }
+            },
+            "uniforms_binding": {
+                "": {
+                    "iResolution": {
+                        "type": null,
+                        "param_name": "win_size"
+                    },
+                    "iChannel0": {
+                        "type": null,
+                        "param_name": "iChannel0"
+                    },
+                    "iChannel1": {
+                        "type": null,
+                        "param_name": "iChannel1"
+                    },
+                    "t": {
+                        "type": null,
+                        "param_name": "t"
+                    },
+                    "mode": {
+                        "type": null,
+                        "param_name": "mode"
+                    },
+                    "mode_b": {
+                        "type": null,
+                        "param_name": "mode_b"
+                    },
+                    "gap": {
+                        "type": null,
+                        "param_name": "gap"
+                    },
+                    "ease": {
+                        "type": null,
+                        "param_name": "ease"
+                    },
+                    "fade": {
+                        "type": null,
+                        "param_name": "fade"
+                    },
+                    "direction": {
+                        "type": null,
+                        "param_name": "direction"
+                    },
+                    "turns": {
+                        "type": null,
+                        "param_name": "turns"
+                    },
+                    "slices": {
+                        "type": null,
+                        "param_name": "slices"
+                    },
+                    "seed": {
+                        "type": null,
+                        "param_name": "seed"
+                    },
+                    "edge": {
+                        "type": null,
+                        "param_name": "edge"
+                    }
+                }
+            },
+            "win_size": [
+                1920,
+                1080
+            ]
+        },
+        {
+            "id": 125624629931408,
+            "title": "Alpha Over",
+            "pos_x": -63.0,
+            "pos_y": -110.0,
+            "inputs": [
+                {
+                    "id": 125624913951376,
+                    "index": 0,
+                    "multi_edges": false,
+                    "position": 2,
+                    "socket_type": 1
+                },
+                {
+                    "id": 125624629920784,
+                    "index": 1,
+                    "multi_edges": false,
+                    "position": 2,
+                    "socket_type": 2
+                }
+            ],
+            "outputs": [
+                {
+                    "id": 125624913883664,
+                    "index": 0,
+                    "multi_edges": true,
+                    "position": 5,
+                    "socket_type": 3
+                }
+            ],
+            "content": {},
+            "op_code": 898,
+            "cpu_adaptable_parameters": {
+                "program": {}
+            },
+            "gpu_adaptable_parameters": {
+                "program": {
+                    "opacity": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Fade of the top layer",
+                                "default": 1.0,
+                                "minimum": 0.0,
+                                "maximum": 1.0
+                            }
+                        }
+                    },
+                    "straight": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "1 if the top layer is straight alpha; 0 for Image Asset, Switch, Logo Cycle",
+                                "default": 0.0,
+                                "minimum": 0.0,
+                                "maximum": 1.0
+                            }
+                        }
+                    }
+                }
+            },
+            "uniforms_binding": {
+                "": {
+                    "iResolution": {
+                        "type": null,
+                        "param_name": "win_size"
+                    },
+                    "iChannel0": {
+                        "type": null,
+                        "param_name": "iChannel0"
+                    },
+                    "iChannel1": {
+                        "type": null,
+                        "param_name": "iChannel1"
+                    },
+                    "opacity": {
+                        "type": null,
+                        "param_name": "opacity"
+                    },
+                    "straight": {
+                        "type": null,
+                        "param_name": "straight"
+                    }
+                }
+            },
+            "win_size": [
+                1920,
+                1080
+            ]
+        },
+        {
+            "id": 125624630108624,
+            "title": "WhiteScreen",
+            "pos_x": -613.0,
+            "pos_y": 40.0,
+            "inputs": [],
+            "outputs": [
+                {
+                    "id": 125624630008464,
+                    "index": 0,
+                    "multi_edges": true,
+                    "position": 5,
+                    "socket_type": 3
+                }
+            ],
+            "content": {},
+            "op_code": 1280,
+            "cpu_adaptable_parameters": {
+                "program": {}
+            },
+            "gpu_adaptable_parameters": {
+                "program": {}
+            },
+            "uniforms_binding": {
+                "": {}
+            },
+            "win_size": [
+                1920,
+                1080
+            ]
+        },
+        {
+            "id": 125624913917840,
+            "title": "HSV Offset",
+            "pos_x": -323.0,
+            "pos_y": 99.0,
+            "inputs": [
+                {
+                    "id": 125624908725200,
+                    "index": 0,
+                    "multi_edges": false,
+                    "position": 2,
+                    "socket_type": 1
+                }
+            ],
+            "outputs": [
+                {
+                    "id": 125624908640976,
+                    "index": 0,
+                    "multi_edges": true,
+                    "position": 5,
+                    "socket_type": 3
+                }
+            ],
+            "content": {},
+            "op_code": 1658,
+            "cpu_adaptable_parameters": {
+                "program": {}
+            },
+            "gpu_adaptable_parameters": {
+                "program": {
+                    "iTime": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "protected": false
+                        }
+                    },
+                    "iChannel0": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "protected": true
+                        }
+                    },
+                    "hue_offset": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "protected": false
+                        }
+                    },
+                    "saturation_offset": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "protected": false
+                        }
+                    },
+                    "value_offset": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "-.5",
+                            "widget": "TextEdit",
+                            "protected": false
+                        }
+                    },
+                    "dry_wet": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "protected": false,
+                            "doc": {
+                                "description": "How much of the effect is mixed over the node's input. 1.0 is the effect at full strength, which is what every scene saved before this parameter existed renders; 0 passes the input through untouched, so the node can be faded out without being unplugged.",
+                                "default": 1.0,
+                                "minimum": 0.0,
+                                "maximum": 1.0
+                            }
+                        }
+                    }
+                }
+            },
+            "uniforms_binding": {
+                "": {
+                    "iTime": {
+                        "type": null,
+                        "param_name": null
+                    },
+                    "iResolution": {
+                        "type": null,
+                        "param_name": "win_size"
+                    },
+                    "iChannel0": {
+                        "type": null,
+                        "param_name": "iChannel0"
+                    },
+                    "hue_offset": {
+                        "type": null,
+                        "param_name": "hue_offset"
+                    },
+                    "saturation_offset": {
+                        "type": null,
+                        "param_name": "saturation_offset"
+                    },
+                    "value_offset": {
+                        "type": null,
+                        "param_name": "value_offset"
+                    },
+                    "dry_wet": {
+                        "type": null,
+                        "param_name": "dry_wet"
+                    }
+                }
+            },
+            "win_size": [
+                1920,
+                1080
+            ]
+        },
+        {
+            "id": 136452163118992,
+            "title": "Transform",
+            "pos_x": -340.0,
+            "pos_y": -298.0,
+            "inputs": [
+                {
+                    "id": 136452180310352,
+                    "index": 0,
+                    "multi_edges": false,
+                    "position": 2,
+                    "socket_type": 1
+                }
+            ],
+            "outputs": [
+                {
+                    "id": 136452180507664,
+                    "index": 0,
+                    "multi_edges": true,
+                    "position": 5,
+                    "socket_type": 3
+                }
+            ],
+            "content": {},
+            "op_code": 956,
+            "cpu_adaptable_parameters": {
+                "program": {}
+            },
+            "gpu_adaptable_parameters": {
+                "program": {
+                    "offset_x": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "0.2",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Shift right, in frame widths",
+                                "default": 0.0,
+                                "minimum": -0.5,
+                                "maximum": 0.5
+                            }
+                        }
+                    },
+                    "offset_y": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "0.3",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Shift up, in frame heights",
+                                "default": 0.0,
+                                "minimum": -0.5,
+                                "maximum": 0.5
+                            }
+                        }
+                    },
+                    "zoom": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "0.464065",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Size: 1 unchanged, 2 twice as big, 0.5 half",
+                                "default": 1.0,
+                                "minimum": 0.25,
+                                "maximum": 4.0
+                            }
+                        }
+                    },
+                    "rotate": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "0.0",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Counter-clockwise, in degrees",
+                                "default": 0.0,
+                                "minimum": 0.0,
+                                "maximum": 360.0
+                            }
+                        }
+                    },
+                    "pivot_x": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "0.5",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Zoom and rotation centre, 0 left to 1 right",
+                                "default": 0.5,
+                                "minimum": 0.0,
+                                "maximum": 1.0
+                            }
+                        }
+                    },
+                    "pivot_y": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "0.5",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Zoom and rotation centre, 0 bottom to 1 top",
+                                "default": 0.5,
+                                "minimum": 0.0,
+                                "maximum": 1.0
+                            }
+                        }
+                    },
+                    "wrap": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Outside the image: 0 transparent, 1 repeat, 2 mirror",
+                                "default": 0.0,
+                                "minimum": 0.0,
+                                "maximum": 2.0
+                            }
+                        }
+                    }
+                }
+            },
+            "uniforms_binding": {
+                "": {
+                    "iResolution": {
+                        "type": null,
+                        "param_name": "win_size"
+                    },
+                    "iChannel0": {
+                        "type": null,
+                        "param_name": "iChannel0"
+                    },
+                    "offset_x": {
+                        "type": null,
+                        "param_name": "offset_x"
+                    },
+                    "offset_y": {
+                        "type": null,
+                        "param_name": "offset_y"
+                    },
+                    "zoom": {
+                        "type": null,
+                        "param_name": "zoom"
+                    },
+                    "rotate": {
+                        "type": null,
+                        "param_name": "rotate"
+                    },
+                    "pivot_x": {
+                        "type": null,
+                        "param_name": "pivot_x"
+                    },
+                    "pivot_y": {
+                        "type": null,
+                        "param_name": "pivot_y"
+                    },
+                    "wrap": {
+                        "type": null,
+                        "param_name": "wrap"
+                    }
+                }
+            },
+            "win_size": [
+                1920,
+                1080
+            ]
+        },
+        {
+            "id": 136452158704208,
+            "title": "Transform",
+            "pos_x": -360.0,
+            "pos_y": -115.0,
+            "inputs": [
+                {
+                    "id": 136452158617936,
+                    "index": 0,
+                    "multi_edges": false,
+                    "position": 2,
+                    "socket_type": 1
+                }
+            ],
+            "outputs": [
+                {
+                    "id": 136452175237328,
+                    "index": 0,
+                    "multi_edges": true,
+                    "position": 5,
+                    "socket_type": 3
+                }
+            ],
+            "content": {},
+            "op_code": 956,
+            "cpu_adaptable_parameters": {
+                "program": {}
+            },
+            "gpu_adaptable_parameters": {
+                "program": {
+                    "offset_x": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "-0.236",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Shift right, in frame widths",
+                                "default": 0.0,
+                                "minimum": -0.5,
+                                "maximum": 0.5
+                            }
+                        }
+                    },
+                    "offset_y": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "-0.236",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Shift up, in frame heights",
+                                "default": 0.0,
+                                "minimum": -0.5,
+                                "maximum": 0.5
+                            }
+                        }
+                    },
+                    "zoom": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "0.464065",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Size: 1 unchanged, 2 twice as big, 0.5 half",
+                                "default": 1.0,
+                                "minimum": 0.25,
+                                "maximum": 4.0
+                            }
+                        }
+                    },
+                    "rotate": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "0.0",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Counter-clockwise, in degrees",
+                                "default": 0.0,
+                                "minimum": 0.0,
+                                "maximum": 360.0
+                            }
+                        }
+                    },
+                    "pivot_x": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "0.5",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Zoom and rotation centre, 0 left to 1 right",
+                                "default": 0.5,
+                                "minimum": 0.0,
+                                "maximum": 1.0
+                            }
+                        }
+                    },
+                    "pivot_y": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "0.5",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Zoom and rotation centre, 0 bottom to 1 top",
+                                "default": 0.5,
+                                "minimum": 0.0,
+                                "maximum": 1.0
+                            }
+                        }
+                    },
+                    "wrap": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Outside the image: 0 transparent, 1 repeat, 2 mirror",
+                                "default": 0.0,
+                                "minimum": 0.0,
+                                "maximum": 2.0
+                            }
+                        }
+                    }
+                }
+            },
+            "uniforms_binding": {
+                "": {
+                    "iResolution": {
+                        "type": null,
+                        "param_name": "win_size"
+                    },
+                    "iChannel0": {
+                        "type": null,
+                        "param_name": "iChannel0"
+                    },
+                    "offset_x": {
+                        "type": null,
+                        "param_name": "offset_x"
+                    },
+                    "offset_y": {
+                        "type": null,
+                        "param_name": "offset_y"
+                    },
+                    "zoom": {
+                        "type": null,
+                        "param_name": "zoom"
+                    },
+                    "rotate": {
+                        "type": null,
+                        "param_name": "rotate"
+                    },
+                    "pivot_x": {
+                        "type": null,
+                        "param_name": "pivot_x"
+                    },
+                    "pivot_y": {
+                        "type": null,
+                        "param_name": "pivot_y"
+                    },
+                    "wrap": {
+                        "type": null,
+                        "param_name": "wrap"
+                    }
+                }
+            },
+            "win_size": [
+                1920,
+                1080
+            ]
+        },
+        {
+            "id": 136452158613392,
+            "title": "Logo Cycle",
+            "pos_x": -602.0,
+            "pos_y": -186.0,
+            "inputs": [],
+            "outputs": [
+                {
+                    "id": 136452162948560,
+                    "index": 0,
+                    "multi_edges": true,
+                    "position": 5,
+                    "socket_type": 3
+                }
+            ],
+            "content": {},
+            "op_code": 897,
+            "cpu_adaptable_parameters": {
+                "program": {
+                    "path": {
+                        "eval_function": {
+                            "name": "path",
+                            "value": "assets/arkose_partner",
+                            "type": "str",
+                            "widget": "TextEdit"
+                        }
+                    },
+                    "hold": {
+                        "eval_function": {
+                            "name": "hold",
+                            "value": 0.0,
+                            "type": "float",
+                            "widget": "TextEdit"
+                        }
+                    },
+                    "duration": {
+                        "eval_function": {
+                            "name": "duration",
+                            "value": 5.5,
+                            "type": "float",
+                            "widget": "TextEdit"
+                        }
+                    },
+                    "shuffle": {
+                        "eval_function": {
+                            "name": "shuffle",
+                            "value": 1.0,
+                            "type": "float",
+                            "widget": "TextEdit"
+                        }
+                    },
+                    "random_variant": {
+                        "eval_function": {
+                            "name": "random_variant",
+                            "value": 0.0,
+                            "type": "float",
+                            "widget": "TextEdit"
+                        }
+                    },
+                    "random_effects": {
+                        "eval_function": {
+                            "name": "random_effects",
+                            "value": 1.0,
+                            "type": "float",
+                            "widget": "TextEdit"
+                        }
+                    },
+                    "effects": {
+                        "eval_function": {
+                            "name": "effects",
+                            "value": "all",
+                            "type": "str",
+                            "widget": "TextEdit"
+                        }
+                    }
+                }
+            },
+            "gpu_adaptable_parameters": {
+                "program": {
+                    "mode": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Effect A leaves with: 0 shrink, 1 zoom, 2 fly, 3 slide, 4 spin, 5 flip, 6 pixelate, 7 iris, 8 slices, 9 blur, 10 chromatic, 11 glitch, 12 dissolve, 13 scanline, 14 blinds, 15 wipe, 16 bounce, 17 mosaic, 18 shatter",
+                                "default": 0.0,
+                                "minimum": 0.0,
+                                "maximum": 18
+                            }
+                        }
+                    },
+                    "mode_b": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Effect B arrives with, same numbers; -1 follows mode",
+                                "default": -1.0,
+                                "minimum": -1.0,
+                                "maximum": 18
+                            }
+                        }
+                    },
+                    "gap": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Blank pause around the swap, as a share of t",
+                                "default": 0.0,
+                                "minimum": 0.0,
+                                "maximum": 0.5
+                            }
+                        }
+                    },
+                    "ease": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "0 linear, 1 smooth start and end",
+                                "default": 1.0,
+                                "minimum": 0.0,
+                                "maximum": 1.0
+                            }
+                        }
+                    },
+                    "fade": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Extra fade-out on top of the effect",
+                                "default": 0.0,
+                                "minimum": 0.0,
+                                "maximum": 1.0
+                            }
+                        }
+                    },
+                    "direction": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Slide, chromatic and wipe angle, degrees",
+                                "default": 0.0,
+                                "minimum": 0.0,
+                                "maximum": 360.0
+                            }
+                        }
+                    },
+                    "turns": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Spin: turns while leaving",
+                                "default": 1.0,
+                                "minimum": -3.0,
+                                "maximum": 3.0
+                            }
+                        }
+                    },
+                    "slices": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Strips for slices and blinds, tile rows for mosaic",
+                                "default": 12.0,
+                                "minimum": 2.0,
+                                "maximum": 60.0
+                            }
+                        }
+                    },
+                    "seed": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Slices: reshuffles strip speeds",
+                                "default": 0.0,
+                                "minimum": 0.0,
+                                "maximum": 100.0
+                            }
+                        }
+                    },
+                    "edge": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Dissolve and scanline: glow strength",
+                                "default": 1.0,
+                                "minimum": 0.0,
+                                "maximum": 2.0
+                            }
+                        }
+                    }
+                }
+            },
+            "uniforms_binding": {
+                "": {
+                    "iResolution": {
+                        "type": null,
+                        "param_name": "win_size"
+                    },
+                    "iChannel0": {
+                        "type": null,
+                        "param_name": "iChannel0"
+                    },
+                    "iChannel1": {
+                        "type": null,
+                        "param_name": "iChannel1"
+                    },
+                    "t": {
+                        "type": null,
+                        "param_name": "t"
+                    },
+                    "mode": {
+                        "type": null,
+                        "param_name": "mode"
+                    },
+                    "mode_b": {
+                        "type": null,
+                        "param_name": "mode_b"
+                    },
+                    "gap": {
+                        "type": null,
+                        "param_name": "gap"
+                    },
+                    "ease": {
+                        "type": null,
+                        "param_name": "ease"
+                    },
+                    "fade": {
+                        "type": null,
+                        "param_name": "fade"
+                    },
+                    "direction": {
+                        "type": null,
+                        "param_name": "direction"
+                    },
+                    "turns": {
+                        "type": null,
+                        "param_name": "turns"
+                    },
+                    "slices": {
+                        "type": null,
+                        "param_name": "slices"
+                    },
+                    "seed": {
+                        "type": null,
+                        "param_name": "seed"
+                    },
+                    "edge": {
+                        "type": null,
+                        "param_name": "edge"
+                    }
+                }
+            },
+            "win_size": [
+                1920,
+                1080
+            ]
+        },
+        {
+            "id": 136452154510224,
+            "title": "Alpha Over",
+            "pos_x": 69.0,
+            "pos_y": 7.0,
+            "inputs": [
+                {
+                    "id": 136452154510800,
+                    "index": 0,
+                    "multi_edges": false,
+                    "position": 2,
+                    "socket_type": 1
+                },
+                {
+                    "id": 136452154511248,
+                    "index": 1,
+                    "multi_edges": false,
+                    "position": 2,
+                    "socket_type": 2
+                }
+            ],
+            "outputs": [
+                {
+                    "id": 136452154511696,
+                    "index": 0,
+                    "multi_edges": true,
+                    "position": 5,
+                    "socket_type": 3
+                }
+            ],
+            "content": {},
+            "op_code": 898,
+            "cpu_adaptable_parameters": {
+                "program": {}
+            },
+            "gpu_adaptable_parameters": {
+                "program": {
+                    "opacity": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "Fade of the top layer",
+                                "default": 1.0,
+                                "minimum": 0.0,
+                                "maximum": 1.0
+                            }
+                        }
+                    },
+                    "straight": {
+                        "eval_function": {
+                            "name": "eval_function",
+                            "type": "f4",
+                            "value": "x",
+                            "widget": "TextEdit",
+                            "doc": {
+                                "description": "1 if the top layer is straight alpha; 0 for Image Asset, Switch, Logo Cycle",
+                                "default": 0.0,
+                                "minimum": 0.0,
+                                "maximum": 1.0
+                            }
+                        }
+                    }
+                }
+            },
+            "uniforms_binding": {
+                "": {
+                    "iResolution": {
+                        "type": null,
+                        "param_name": "win_size"
+                    },
+                    "iChannel0": {
+                        "type": null,
+                        "param_name": "iChannel0"
+                    },
+                    "iChannel1": {
+                        "type": null,
+                        "param_name": "iChannel1"
+                    },
+                    "opacity": {
+                        "type": null,
+                        "param_name": "opacity"
+                    },
+                    "straight": {
+                        "type": null,
+                        "param_name": "straight"
+                    }
+                }
+            },
+            "win_size": [
+                1920,
+                1080
+            ]
+        }
+    ],
+    "edges": [
+        {
+            "id": 125624629864336,
+            "edge_type": 2,
+            "start": 125624630008464,
+            "end": 125624908725200
+        },
+        {
+            "id": 136452163324048,
+            "edge_type": 2,
+            "start": 125624913908368,
+            "end": 136452180310352
+        },
+        {
+            "id": 136452163324624,
+            "edge_type": 2,
+            "start": 136452180507664,
+            "end": 125624913951376
+        },
+        {
+            "id": 136452158706128,
+            "edge_type": 2,
+            "start": 136452162948560,
+            "end": 136452158617936
+        },
+        {
+            "id": 136452162848016,
+            "edge_type": 2,
+            "start": 136452175237328,
+            "end": 125624629920784
+        },
+        {
+            "id": 136452174896016,
+            "edge_type": 2,
+            "start": 125624913883664,
+            "end": 136452154510800
+        },
+        {
+            "id": 136452163270672,
+            "edge_type": 2,
+            "start": 125624908640976,
+            "end": 136452154511248
+        },
+        {
+            "id": 136452158708560,
+            "edge_type": 2,
+            "start": 136452154511696,
+            "end": 125624913919184
+        }
+    ]
+}
