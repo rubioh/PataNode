@@ -61,8 +61,9 @@ class Screen(ProgramBase):
     def render(self, textures, af=None, mapping=None):
         texture = textures[0]
         if mapping:
-            mapping.updateParams()
-            texture = mapping.render([texture])
+            # The global output mapping (output_mapping/), last thing before
+            # the screen; hands the texture straight back when it maps nothing.
+            texture = mapping.apply(texture)
         self.updateParams(af)
         self.bindUniform(af)
         self.program["flip_y"] = glm.vec2(-1.0, -1.0)

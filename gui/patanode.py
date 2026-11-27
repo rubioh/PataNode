@@ -28,7 +28,7 @@ from gui.widgets.shader_widget import ShaderWidget
 from node.node_conf import SHADER_NODES
 from nodeeditor.node_editor_window import NodeEditorWindow
 from nodeeditor.utils import dumpException, loadStylesheets, pp
-from program.map.mapping.mapping import Mapping
+from output_mapping import OutputMapping
 
 
 def timing(f):
@@ -111,7 +111,8 @@ class PataNode(NodeEditorWindow):
         self.setWindowTitle("PataNode")
         self.initMapWindow()
         self.current_node_editor_widget = None
-        self.mapping = Mapping(self.ctx)
+        self.mapping = OutputMapping(self.ctx)
+        self.output_mapping_window = None
 
     def initMapWindow(self):
         self.mapsubwnd = PataNodeMappingWindow(self)
@@ -288,22 +289,17 @@ class PataNode(NodeEditorWindow):
         self.queue.append((0, id))
 
     def update_global_mapping(self, wireframe: bool, polygons: list):
-        new_polys = [0] * len(polygons)
-        if self.mapping:
-            self.mapping.wireframe = wireframe
-            for i in range(len(polygons)):
-                new_poly = []
-                for j in range(len(polygons[i]) // 2):
-                    new_poly.append(polygons[i][j * 2])
-                    new_poly.append(polygons[i][j * 2 + 1])
-                    new_poly.append(self.mapping.base_polygons[0][j * 4 + 2])
-                    new_poly.append(self.mapping.base_polygons[0][j * 4 + 3])
-                polygons[i] = new_poly
-            for i in range(len(polygons) // 2):
-                new_polys[i * 2] = polygons[i]
-                new_polys[i * 2 + 1] = polygons[i + len(polygons) // 2]
-            polygons = new_polys
-            self.mapping.updatePolygons(polygons)
+        """The phone's /update_mapping: converted, applied and saved."""
+        self.mapping.setFromPhone(wireframe, polygons)
+
+    def openOutputMappingWindow(self):
+        from output_mapping.editor import OutputMappingWindow
+
+        if self.output_mapping_window is None:
+            self.output_mapping_window = OutputMappingWindow(self.mapping, self)
+        self.output_mapping_window.show()
+        self.output_mapping_window.raise_()
+        self.output_mapping_window.activateWindow()
 
     def change_parameter(self, graph_name, node_name, attribute_name, value, is_cpu):
         if graph_name in self.graphs:
@@ -495,6 +491,13 @@ class PataNode(NodeEditorWindow):
             statusTip="Show mapping window",
             triggered=self.openMapWindow,
         )
+        self.actOutputMap = QAction(
+            "&Output mapping...",
+            self,
+            shortcut="Ctrl+Shift+M",
+            statusTip="Map the whole output onto the venue's surfaces",
+            triggered=self.openOutputMappingWindow,
+        )
         self.actSeparator = QAction(self)
         self.actSeparator.setSeparator(True)
 
@@ -642,6 +645,7 @@ class PataNode(NodeEditorWindow):
 
         self.mapMenu = self.menuBar().addMenu("&Map")
         self.mapMenu.addAction(self.actMap)
+        self.mapMenu.addAction(self.actOutputMap)
 
         self.editMenu.aboutToShow.connect(self.updateEditMenu)
 
