@@ -746,8 +746,23 @@ class ProgramsUniforms:
     def restoreUniformsBinding(self, bindings):
         """
         For deserialize purpose only
+
+        Saved bindings win, but a uniform the shader declares and the save
+        does not know about (it was added after the scene was saved) keeps its
+        default binding. Replacing the table outright dropped such uniforms
+        from binding entirely, so the GPU left them at 0 whatever their
+        parameter said.
         """
-        self.uniforms = bindings
+        merged = copy.deepcopy(bindings)
+
+        for program_name, uniforms in self.uniforms.items():
+            saved = merged.setdefault(program_name, {})
+
+            for uniform_name, info in uniforms.items():
+                if uniform_name not in saved:
+                    saved[uniform_name] = copy.deepcopy(info)
+
+        self.uniforms = merged
 
     def bindUniformToProgram(self, audio_features, program_name=""):
         """
