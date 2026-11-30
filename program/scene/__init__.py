@@ -19,6 +19,7 @@ from program.scene.pingouin import pingouin
 from program.scene.psyspin import psyspin
 from program.scene.rainbowroad import rr
 from program.scene.sdf_bm import sdf_bm
+from program.scene.squircles import squircles
 from program.scene.template import template
 from program.scene.texture import texture
 from program.scene.triforce import triforce
@@ -40,6 +41,7 @@ __all__ = [
     "psyspin",
     "rr",
     "sdf_bm",
+    "squircles",
     "template",
     "texture",
     "truchet",
